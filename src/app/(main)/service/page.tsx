@@ -1,14 +1,34 @@
 "use client";
-import BodyClass from '@/components/Layouts/BodyClass';
+import PageBanner from '@/components/shortCode/PageBanner';
+import CtaBanner from '@/components/about/CtaBanner';
 import React from 'react'
+import ServiceItem from '@/components/services/ServiceItem';
+import WhyChooseus from '@/components/services/WhyChooseus';
+import ServiceTestimonials from '@/components/services/ServiceTestimonials';
+
 const service = () => {
   return (
     <div>
-      <BodyClass className="service-page" />
-      <h2 className='font-nunito'>this is service page</h2>
       
-    </div>
-  )
-}
+      <PageBanner   
+        title="Our Services"
+        description="Discover Clinvero's suite of integrated health technology solutions. We meet clinical excellence with intelligent systems, and innovative."
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Service" },
+        ]}
+        backgroundImage="/images/service/service-banner.png"
+      />
 
-export default service
+
+    <ServiceItem />
+    <WhyChooseus />
+    <ServiceTestimonials />
+
+    <CtaBanner />
+
+    </div>
+  );
+};
+
+export default service;

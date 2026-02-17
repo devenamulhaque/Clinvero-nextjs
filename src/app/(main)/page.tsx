@@ -18,10 +18,10 @@ export default function Home() {
           height={38}
           priority
         /> */}
-          <Link className="my-20 inline-block font-nunito font-bold" href="/about" prefetch={true}>About</Link>
-          <Link className="my-20 inline-block font-nunito font-bold" href="/blog" prefetch={true}>Blog2</Link>
+          <Link className="my-20 inline-block font-urbanist font-bold" href="/about" prefetch={true}>About</Link>
+          <Link className="my-20 inline-block font-urbanist font-bold" href="/blog" prefetch={true}>Blog2</Link>
           <div>
-            <Link className="my-20 inline-block font-nunito font-bold" href="/service" prefetch={true}>service</Link>
+            <Link className="my-20 inline-block font-urbanist font-bold" href="/service" prefetch={true}>service</Link>
           </div>
       </main>
     </div>

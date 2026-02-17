@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Nunito, Roboto } from "next/font/google";
+import { Poppins, Roboto, Urbanist } from "next/font/google";
 import "./styles/globals.css";
 import NextTopLoader from "nextjs-toploader";
 import LenisProvider from "@/components/Layouts/LenisProvider";
@@ -15,14 +15,21 @@ const themeInitScript = `
   } catch (e) {}
 })();
 `;
-const nunito = Nunito({
-  variable: "--font-nunito",
-  subsets: ["latin"],
-});
-
 const roboto = Roboto({
   variable: "--font-roboto",
   subsets: ["latin"],
+});
+
+const poppins = Poppins({
+  variable: "--font-secondary",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const urbanist = Urbanist({
+  variable: "--font-urbanist",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -35,7 +42,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${nunito.variable} ${roboto.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${roboto.variable} ${poppins.variable} ${urbanist.variable}`} suppressHydrationWarning>
       <head>
         <meta name="color-scheme" content="dark light" />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

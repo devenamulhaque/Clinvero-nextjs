@@ -1,13 +1,17 @@
-"use client";
-import React  from 'react'
-import { PinContainer } from "@/components/ui/3d-pin";
-const blog = () => {
+import React from 'react'
+
+import BlogHeader from '@/components/blog/BlogHeader'
+import FeaturedBlog from '@/components/blog/FeaturedBlog'
+import BlogSection from '@/components/blog/BlogSection'
+
+const BlogPage = () => {
   return (
     <div>
-      this is blog page
-       
+      <BlogHeader />
+      <FeaturedBlog />
+      <BlogSection />
     </div>
   )
 }
 
-export default blog
+export default BlogPage

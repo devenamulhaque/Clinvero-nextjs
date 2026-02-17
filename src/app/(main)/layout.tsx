@@ -4,23 +4,23 @@ import React from "react";
 import ClientLayout from './client-layout';
 export const metadata: Metadata = {
   title: {
-    default: "Briotech – Multipurpose Business Template",
-    template: "%s | Briotech",
+    default: "Clinvero – Multipurpose Business Template",
+    template: "%s | Clinvero",
   },
   description:
-    "Briotech is a modern multipurpose business template designed for agencies, startups, and corporate websites. Build a professional online presence with style and performance.",
+    "Clinvero is a modern multipurpose business template designed for agencies, startups, and corporate websites. Build a professional online presence with style and performance.",
   openGraph: {
-    title: "Briotech – Multipurpose Business Template",
+    title: "Clinvero – Multipurpose Business Template",
     description:
-      "Explore Briotech — a powerful multipurpose business template built for modern agencies, startups, and professional brands. Fast, responsive, and easy to customize.",
+      "Explore Clinvero — a powerful multipurpose business template built for modern agencies, startups, and professional brands. Fast, responsive, and easy to customize.",
     url: "https://yourdomain.com",
-    siteName: "Briotech",
+    siteName: "Clinvero",
     images: [
       {
         url: "/images/meta/main-banner.jpg",
         width: 1200,
         height: 630,
-        alt: "Briotech Business Template Preview",
+        alt: "Clinvero Business Template Preview",
       },
     ],
     locale: "en_US",
