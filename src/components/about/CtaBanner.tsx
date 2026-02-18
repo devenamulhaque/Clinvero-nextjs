@@ -1,5 +1,5 @@
-import Link from "next/link";
 import CtaLogo from "@/components/icons/CtaLogo";
+import Button from "@/components/shortCode/ui/Button";
 
 export default function CtaBanner() {
   return (
@@ -18,12 +18,9 @@ export default function CtaBanner() {
             wellness and recovery.
           </p>
           <div data-sttr-card>
-            <Link href="/contact"
-              className="inline-flex py-3 px-6 bg-white rounded-full text-title font-semibold hover:bg-black transition duration-500 hover:text-white"
-            >
+            <Button href="/contact" variant="secondary">
               Schedule Your Consultation
-              
-            </Link>
+            </Button>
           </div>
         </div>
       </div>

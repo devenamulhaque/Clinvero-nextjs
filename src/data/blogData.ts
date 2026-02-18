@@ -95,7 +95,7 @@ export const LATEST_NEWS: Blog[] = [
   },
   {
     id: 7,
-    slug: "zero-trust-model-data-integrity-health",
+    slug: "future-of-health-expanding-remote-services",
     image: "/images/blog/blog-img-002.png",
     category: "Health Technology",
     author: "Dr. Marcus Bell",
@@ -108,7 +108,7 @@ export const LATEST_NEWS: Blog[] = [
   },
   {
     id: 8,
-    slug: "achieving-operational-roi-maximizing-beyond-systems",
+    slug: "future-of-health-expanding-remote-services",
     image: "/images/blog/blog-img-003.png",
     category: "Telemedicine",
     author: "Daniel Lewis",

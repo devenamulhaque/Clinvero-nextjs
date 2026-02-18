@@ -1,29 +1,35 @@
+import HeroBanner from "@/components/home/HeroBanner";
+import CounterSection from "@/components/home/CounterSection";
+import ClinicalInnovation from "@/components/home/ClinicalInnovation";
+import ServicesOverview from "@/components/home/ServicesOverview";
+import PatientCenteredCare from "@/components/home/PatientCenteredCare";
+import PatientStorySlider from "@/components/home/PatientStorySlider";
+import DoctorsList from "@/components/home/DoctorsList";
+import Departments from "@/components/home/Departments";
+import PatientCare from "@/components/services/PatientCare";
+import ContactSection from "@/components/contact/ContactSection";
+import CtaBanner from "@/components/about/CtaBanner";
+import LatestNews from "@/components/home/LatestNews";
 
-"use client";
-import React from "react";
-
-import Link from "next/link";
-
-export default function Home() {
-
- 
+const HomePage = () => {
   return (
-    <div className="font-sans min-h-screen p-8 pb-20 sm:p-20">
-      <main className="relative block">
-        {/* <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        /> */}
-          <Link className="my-20 inline-block font-urbanist font-bold" href="/about" prefetch={true}>About</Link>
-          <Link className="my-20 inline-block font-urbanist font-bold" href="/blog" prefetch={true}>Blog2</Link>
-          <div>
-            <Link className="my-20 inline-block font-urbanist font-bold" href="/service" prefetch={true}>service</Link>
-          </div>
-      </main>
-    </div>
+    <>
+    
+      <HeroBanner />
+      <CounterSection />
+      <ClinicalInnovation />
+      <ServicesOverview />
+      <PatientCenteredCare />
+      <PatientStorySlider />
+      <DoctorsList />
+      <Departments />
+      <PatientCare/>
+      <ContactSection/>
+      <LatestNews />
+      <CtaBanner />
+
+    </>
   );
-}
+};
+
+export default HomePage;

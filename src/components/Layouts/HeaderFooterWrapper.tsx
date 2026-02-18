@@ -15,12 +15,11 @@ export default function HeaderFooterWrapper({
 
   return (
     <>
-      {/* {!isComingSoonPage && !isInvoice && <Header />}
-      {children}
-      {!isComingSoonPage && !isInvoice && <Footer />} */}
-
       <Header />
+      {/* Spacer so content is not hidden under fixed header (matches header height) */}
+      <main className="pt-[90px]">
         {children}
+      </main>
       <Footer />
     </>
   );

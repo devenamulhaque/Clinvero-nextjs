@@ -47,7 +47,7 @@ const BlogCard = ({ blog }: BlogCardProps) => {
 
       {/* Dynamic Title Link */}
       <Link href={`/blog/${blog.slug}`}>
-        <h4 className="font-bold pt-4 text-xl leading-[1.4] hover:text-primary transition duration-400">
+        <h4 className="font-bold pt-4 leading-[1.4] hover:text-primary transition duration-400">
           {blog.title}
         </h4>
       </Link>

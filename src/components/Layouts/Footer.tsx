@@ -2,6 +2,7 @@
 import Link from 'next/link'
 import React, { useState } from 'react'
 import { menuData } from '@/data/menuData';
+import Button from '@/components/shortCode/ui/Button';
 
 const Footer: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -71,12 +72,12 @@ const Footer: React.FC = () => {
                 onChange={(e) => setEmail(e.target.value)}
                 required
               />
-              <button 
+              <Button
                 type="submit"
-                className="text-white bg-primary py-3 px-6 rounded-full font-semibold text-base whitespace-nowrap"
+                className="px-6 font-semibold text-base whitespace-nowrap"
               >
                 Subscribe Now
-              </button>
+              </Button>
             </form>
           </div>
         </div>

@@ -2,8 +2,8 @@ import * as React from "react";
 import { IconProps } from "./types";
 
 const Linkedin: React.FC<IconProps> = ({
-  width = 10,
-  height = 20,
+  width = 17,
+  height = 17,
   className,
   ...props
 }) => (

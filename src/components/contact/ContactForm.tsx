@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react'
 import emailjs from '@emailjs/browser'
 import Input from '@/components/contact/Input'
 import TextArea from '@/components/contact/TextArea'
+import Button from '@/components/shortCode/ui/Button'
 
 const DEPARTMENTS = [
   'Dermatologists',
@@ -302,15 +303,14 @@ function ContactForm() {
             </div>
           )}
 
-          <button
+          <Button
             type="submit"
             disabled={isSubmitting}
-            className="w-full bg-primary hover:bg-primary/85 disabled:opacity-70 text-white font-bold py-4 rounded-full transition duration-300 mt-4"
-          >
-            <span className="btn-text">
+            className="w-full py-4 font-bold hover:bg-primary/85 disabled:opacity-70 mt-4" >
+            <span className="btn-text font-bold">
               {isSubmitting ? 'Submitting…' : 'Confirm Appointment'}
             </span>
-          </button>
+          </Button>
         </form>
       </div>
     </div>

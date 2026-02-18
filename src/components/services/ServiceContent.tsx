@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import Link from 'next/link';
+import Button from '@/components/shortCode/ui/Button';
 
 const ServiceContent = () => {
   return (
@@ -24,12 +24,12 @@ const ServiceContent = () => {
           </p>
 
           <div data-sttr-card>
-            <Link
+            <Button
               href="/contact"
-              className="text-white bg-primary px-4 sm:px-6 py-3 inline-flex leading-[1.5] font-semibold rounded-full hover:bg-black transition duration-300"
+              className="px-4 sm:px-6 font-semibold leading-normal"
             >
               Request a Technical Brief
-            </Link>
+            </Button>
           </div>
         </div>
 

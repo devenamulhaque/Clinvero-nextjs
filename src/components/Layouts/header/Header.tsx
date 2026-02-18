@@ -3,31 +3,12 @@ import React, { useEffect, useState } from 'react'
 import BrandLogo from '../../icons/BrandLogo';
 import Navigation from './Navigation';
 import Link from 'next/link';
+import Button from '@/components/shortCode/ui/Button';
 
 const Header: React.FC = () => {
-  const headerRef = React.useRef<HTMLElement | null>(null);
-  // ✅ Mobile menu state
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  // ✅ Update body padding
-  const updateBodyPadding = () => {
-    if (!headerRef.current) return;
-    const height = headerRef.current.getBoundingClientRect().height;
-    document.body.style.paddingTop = `${height}px`;
-  };
-
-  // ✅ Update on mount + resize
-  useEffect(() => {
-    updateBodyPadding();
-    const handleResize = () => updateBodyPadding();
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
-
-  // ✅ Lock scroll on mobile menu
+  // Lock scroll on mobile menu
   useEffect(() => {
     const toggleLock = () => {
       if (mobileOpen && window.innerWidth <= 1024) {
@@ -44,9 +25,10 @@ const Header: React.FC = () => {
   
   return (
     <>
-      <header 
-        ref={headerRef}
-        className="bg-white border-b border-card-border z-50 absolute top-0 left-0 w-full"
+
+  
+      <header
+        className="bg-white border-b border-card-border z-50 fixed top-0 left-0 w-full"
       >
         <div className="container">
           <div className="flex justify-between py-5 items-center">
@@ -64,13 +46,10 @@ const Header: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="">
-                <Link 
-                  href="/contact" 
-                  className="hidden sm:flex py-3 px-5 bg-primary rounded-full text-white font-semibold transition duration-400 hover:bg-black"
-                >
+              <div className="hidden sm:block">
+                <Button href="/contact" className="hidden sm:flex">
                   Book Consultation
-                </Link>
+                </Button>
               </div>
               
               <div

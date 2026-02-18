@@ -30,7 +30,7 @@ export const menuData: MenuItem[] = [
       { title: "Services detail", link: "/services-detail" },
       { title: "Terms & Conditions", link: "/terms-and-conditon" },
       { title: "Contact", link: "/contact" },
-      { title: "Blog detail 1", link: "/blog-detail-1" },
+      { title: "Blog detail 1", link: "/blog/designing-for-clinicians-ux-drives-successful-tech" },
       { title: "Blog detail 2", link: "/blog-detail-2" },
     ],
   },
