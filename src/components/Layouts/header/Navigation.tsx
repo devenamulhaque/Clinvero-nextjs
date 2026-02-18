@@ -109,7 +109,7 @@ function NavItem({
       {hasSubmenu || isMega ? (
         <span
           id="dropdown-menu-trigger"
-          className="cursor-pointer flex gap-2 items-center text-text-secondary font-secondary text-base font-normal hover:bg-primary lg:hover:bg-text-primary hover:text-white lg:hover:text-title px-5 py-4 lg:py-3 lg:rounded-3xl transition duration-500"
+          className="cursor-pointer flex gap-2 items-center text-title font-secondary text-base font-normal hover:bg-primary lg:hover:bg-text-primary hover:text-white lg:hover:text-title px-5 py-4 lg:py-3 lg:rounded-3xl transition duration-500"
           onClick={() => toggle(index)}
         >
           {item.title}
@@ -138,7 +138,7 @@ function NavItem({
         <Link
           href={item.link}
           onClick={closeMobile}
-          className="block text-text-secondary font-secondary text-base font-normal hover:bg-primary lg:hover:bg-text-primary hover:text-white lg:hover:text-title px-5 py-4 lg:py-3 lg:rounded-3xl transition duration-400"
+          className="block text-title font-secondary text-base font-normal hover:bg-primary lg:hover:bg-text-primary hover:text-white lg:hover:text-title px-5 py-4 lg:py-3 lg:rounded-3xl transition duration-400"
         >
           {item.title}
         </Link>
@@ -166,7 +166,7 @@ function NavItem({
                   <Link
                     href={sub.link}
                     onClick={closeMobile}
-                    className="block px-4 py-2 text-text-secondary hover:text-title hover:bg-text-primary rounded-xl font-normal"
+                    className="block px-4 py-2 text-title hover:text-title hover:bg-text-primary rounded-xl font-normal"
                   >
                     {sub.title}
                   </Link>
