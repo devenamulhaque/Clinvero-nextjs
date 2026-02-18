@@ -7,9 +7,9 @@ import { FEATURED_BLOGS, Blog } from '@/data/blogData'
 const FeaturedBlogCard = ({ blog }: { blog: Blog }) => {
   return (
     <div className="group" data-sttr-card>
-      <Link href={`/blog/${blog.slug}`} className="block overflow-hidden rounded-2xl">
+      <Link href={`/blog/${blog.slug}`} className="block overflow-hidden rounded-2xl sm:rounded-[40px]">
         <Image
-          className="w-full object-cover aspect-video transition-transform duration-500 group-hover:scale-105"
+          className="w-full object-cover transition-transform duration-500 group-hover:scale-105"
           src={blog.image}
           alt={blog.title}
           width={800}

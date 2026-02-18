@@ -16,21 +16,21 @@ const reasons: ReasonItem[] = [
     title: "Our Clinical Excellence",
     description:
       "Choosing the right healthcare provider is a vital decision for your family's future. Our facility is dedicated to maintaining the highest clinical standards",
-    icon: <PlusIcon width={20} height={20} />,
+    icon: <PlusIcon />,
   },
   {
     id: "innovation",
     title: "Redefined Through Innovation",
     description:
       "We believe that modern medicine should be accessible, efficient, and deeply personal. By integrating cutting-edge clinical technology with a human",
-    icon: <InnovationIcon width={20} height={26} />,
+    icon: <InnovationIcon />,
   },
   {
     id: "holistic",
     title: "A Holistic Approach",
     description:
       "Our clinic offers more than just medical treatments; we provide a comprehensive partnership for your lifelong health journey. From routine pediatric check-ups",
-    icon: <HolisticIcon width={22} height={20} />,
+    icon: <HolisticIcon />,
   },
 ];
 

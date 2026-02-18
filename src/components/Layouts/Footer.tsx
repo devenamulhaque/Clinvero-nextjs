@@ -1,17 +1,65 @@
 'use client';
 import Link from 'next/link'
 import React, { useState } from 'react'
+import emailjs from '@emailjs/browser';
 import { menuData } from '@/data/menuData';
 import Button from '@/components/shortCode/ui/Button';
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 const Footer: React.FC = () => {
   const [email, setEmail] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [message, setMessage] = useState<{ text: string; success: boolean } | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const validateEmail = (value: string): boolean => {
+    const trimmed = value.trim();
+    if (!trimmed) return false;
+    return EMAIL_REGEX.test(trimmed);
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle newsletter subscription
-    console.log('Newsletter subscription:', email);
-    setEmail('');
+    setError(null);
+    setMessage(null);
+
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail) {
+      setError('Please enter your email.');
+      return;
+    }
+    if (!validateEmail(trimmedEmail)) {
+      setError('Please enter a valid email address.');
+      return;
+    }
+
+    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+    const templateId = process.env.NEXT_PUBLIC_EMAILJS_NEWSLETTER_TEMPLATE_ID || process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      setMessage({
+        text: 'Newsletter signup is not configured. Please add EmailJS environment variables.',
+        success: false,
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      await emailjs.send(serviceId, templateId, { email: trimmedEmail, type: 'newsletter' }, publicKey);
+      setMessage({ text: 'Thanks! You’re subscribed to our newsletter.', success: true });
+      setEmail('');
+    } catch (err) {
+      console.error('EmailJS newsletter error:', err);
+      setMessage({
+        text: err instanceof Error ? err.message : 'Subscription failed. Please try again later.',
+        success: false,
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   // Filter menu items for footer (exclude Pages dropdown)
@@ -63,20 +111,40 @@ const Footer: React.FC = () => {
             <form 
               className="flex flex-wrap md:flex-nowrap pt-6 gap-3 items-center justify-center sm:justify-normal"
               onSubmit={handleSubmit}
+              noValidate
             >
-              <input 
-                type="email" 
-                placeholder="Enter your email" 
-                className="email border border-white px-6 py-3 rounded-full text-white placeholder-text-secondary outline-none"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
+              <div className="w-full md:max-w-[280px]">
+                <input 
+                  type="email" 
+                  placeholder="Enter your email" 
+                  className={`email w-full border px-6 py-3 rounded-full text-white placeholder-text-secondary outline-none transition-colors ${
+                    error ? 'border-red-400' : 'border-white'
+                  }`}
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    setError(null);
+                    setMessage(null);
+                  }}
+                  disabled={isSubmitting}
+                  aria-invalid={!!error}
+                  aria-describedby={error || message ? 'footer-email-error' : undefined}
+                />
+                {(error || message) && (
+                  <p
+                    id="footer-email-error"
+                    className={`mt-2 text-sm ${message?.success ? 'text-green-300' : 'text-red-300'}`}
+                  >
+                    {error || message?.text}
+                  </p>
+                )}
+              </div>
               <Button
                 type="submit"
-                className="px-6 font-semibold text-base whitespace-nowrap"
+                disabled={isSubmitting}
+                className="px-6 font-semibold text-base whitespace-nowrap disabled:opacity-70"
               >
-                Subscribe Now
+                {isSubmitting ? 'Subscribing…' : 'Subscribe Now'}
               </Button>
             </form>
           </div>
@@ -84,15 +152,14 @@ const Footer: React.FC = () => {
 
         <div className="border-b border-white/20 pt-8"></div>
 
-        <div className="flex justify-center sm:justify-between pt-8 pb-15 md:pb-25 flex-wrap gap-5">
+        <div className="flex justify-center sm:justify-between pt-8 pb-12 flex-wrap gap-5">
           <div>
             <ul className="flex items-center flex-wrap gap-3 xl:gap-1">
               {footerMenuItems.map((item, index) => (
                 <li key={index}>
                   <Link 
                     href={item.link} 
-                    className="text-text-secondary font-secondary text-base hover:text-white font-normal px-5 py-3 rounded-3xl transition duration-400"
-                  >
+                    className="text-text-secondary font-secondary text-base hover:text-white font-normal px-5 py-3 rounded-3xl transition duration-400" >
                     {item.title}
                   </Link>
                 </li>
