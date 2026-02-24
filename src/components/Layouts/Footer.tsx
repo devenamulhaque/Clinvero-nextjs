@@ -1,6 +1,7 @@
 'use client';
-import Link from 'next/link'
-import React, { useState } from 'react'
+
+import Link from 'next/link';
+import React, { useState } from 'react';
 import emailjs from '@emailjs/browser';
 import { menuData } from '@/data/menuData';
 import Button from '@/components/shortCode/ui/Button';
@@ -49,7 +50,7 @@ const Footer: React.FC = () => {
     setIsSubmitting(true);
     try {
       await emailjs.send(serviceId, templateId, { email: trimmedEmail, type: 'newsletter' }, publicKey);
-      setMessage({ text: 'Thanks! You’re subscribed to our newsletter.', success: true });
+      setMessage({ text: 'Thanks! You\'re subscribed to our newsletter.', success: true });
       setEmail('');
     } catch (err) {
       console.error('EmailJS newsletter error:', err);
@@ -66,10 +67,10 @@ const Footer: React.FC = () => {
   const footerMenuItems = menuData.filter(item => item.type !== 'submenu' && item.type !== 'mega');
 
   return (
-    <footer className="bg-title pt-15 md:pt-25">
+    <footer className="bg-title pt-15 md:pt-25 overflow-hidden w-full" data-sttr-wrapper>
       <div className="container">
         <div className="lg:flex flex-row justify-between lg:gap-10">
-          <div className="max-w-152">
+          <div className="max-w-152" data-sttr-card>
             <h2 className="text-white font-bold leading-[1.2]">
               Stay Ahead of the Curve in Health Tech
             </h2>
@@ -104,19 +105,20 @@ const Footer: React.FC = () => {
               </div>
             </div>
           </div>
-          <div className="lg:max-w-106 pt-7 lg:pt-0">
+
+          <div className="lg:max-w-106 pt-7 lg:pt-0" data-sttr-card>
             <p className="text-white text-lg">
               Join the Clinvero mailing list to receive our latest insights, case studies, and product updates.
             </p>
-            <form 
+            <form
               className="flex flex-wrap md:flex-nowrap pt-6 gap-3 items-center justify-center sm:justify-normal"
               onSubmit={handleSubmit}
               noValidate
             >
               <div className="w-full md:max-w-[280px]">
-                <input 
-                  type="email" 
-                  placeholder="Enter your email" 
+                <input
+                  type="email"
+                  placeholder="Enter your email"
                   className={`email w-full border px-6 py-3 rounded-full text-white placeholder-text-secondary outline-none transition-colors ${
                     error ? 'border-red-400' : 'border-white'
                   }`}
@@ -152,27 +154,28 @@ const Footer: React.FC = () => {
 
         <div className="border-b border-white/20 pt-8"></div>
 
-        <div className="flex justify-center sm:justify-between pt-8 pb-12 flex-wrap gap-5">
+        <div className="flex justify-center sm:justify-between pt-8 pb-12 flex-wrap gap-5" data-sttr-card>
           <div>
             <ul className="flex items-center flex-wrap gap-3 xl:gap-1">
               {footerMenuItems.map((item, index) => (
                 <li key={index}>
-                  <Link 
-                    href={item.link} 
-                    className="text-text-secondary font-secondary text-base hover:text-white font-normal px-5 py-3 rounded-3xl transition duration-400" >
+                  <Link
+                    href={item.link}
+                    className="text-text-secondary font-secondary text-base hover:text-white font-normal px-5 py-3 rounded-3xl transition duration-400"
+                  >
                     {item.title}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
-          <div className="">
+          <div>
             <p className="text-white">© 2026 Clinvero LLC. All Rights Reserved.</p>
           </div>
         </div>
       </div>
     </footer>
-  )
-}
+  );
+};
 
-export default Footer
+export default Footer;

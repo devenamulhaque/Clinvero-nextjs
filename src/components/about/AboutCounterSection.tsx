@@ -99,6 +99,7 @@ export default function AboutCounterSection() {
   }, []);
 
   return (
+
     <section
       ref={sectionRef}
       id="about-counter-section"

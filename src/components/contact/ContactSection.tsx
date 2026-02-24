@@ -1,6 +1,6 @@
-import LightIcon from '@/components/icons/LightIcon'
-import TechnicalIcon from '@/components/icons/TechnicalIcon'
-import React from 'react'
+import LightIcon from '@/components/icons/LightIcon';
+import TechnicalIcon from '@/components/icons/TechnicalIcon';
+import React from 'react';
 import ContactForm from '@/components/contact/ContactForm';
 
 const ContactSection = () => {
@@ -29,7 +29,7 @@ const ContactSection = () => {
 				<div className="grid sm:grid-cols-2 gap-4 pt-10 md:pt-15 lg:pt-20" data-sttr-card>
 					<div className="">
 						<div className="bg-title w-16 h-16 items-center flex justify-center rounded-2xl">
-                <LightIcon />
+                			<LightIcon />
 						</div>
 						<h4 className="pt-8 font-bold text-xl md:text-2xl">
 							Solution Planning

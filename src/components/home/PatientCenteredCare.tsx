@@ -2,11 +2,11 @@ import Image from "next/image";
 
 const PatientCenteredCare = () => {
   return (
-    <section className="border-t border-card-border section-spacing">
+    <section className="border-t border-card-border section-spacing" data-sttr-wrapper>
       <div className="container">
         <div className="grid xl:grid-cols-3 gap-8 xl:gap-10">
           <div className="flex flex-col justify-between gap-5">
-            <div>
+            <div data-sttr-card>
               <p className="text-title leading-[1.4] text-xl">
                 CLINICAL EXCELLENCE
               </p>
@@ -30,7 +30,7 @@ const PatientCenteredCare = () => {
           </div>
 
           <div className="xl:col-span-2 grid md:grid-cols-2 gap-12 lg:gap-8 xl:gap-10 items-center">
-            <div>
+            <div data-sttr-card>
               <Image
                 className="mx-auto aspect-4/6 rounded-3xl md:rounded-[35px] lg:rounded-[54px]"
                 src="/images/home-page/home-page-002.png"
@@ -40,7 +40,7 @@ const PatientCenteredCare = () => {
               />
             </div>
 
-            <div>
+            <div data-sttr-card>
               <div>
                 <h4 className="font-bold">Expert Medical Staff</h4>
                 <p className="text-base">

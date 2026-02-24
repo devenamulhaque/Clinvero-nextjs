@@ -1,7 +1,9 @@
-import React from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
-import { Blog } from '@/data/blogData';
+"use client";
+
+import React from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { Blog } from "@/data/blogData";
 
 interface BlogCardProps {
   blog: Blog;

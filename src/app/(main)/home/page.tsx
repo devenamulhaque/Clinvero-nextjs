@@ -1,3 +1,4 @@
+"use client";
 import HeroBanner from "@/components/home/HeroBanner";
 import CounterSection from "@/components/home/CounterSection";
 import ClinicalInnovation from "@/components/home/ClinicalInnovation";
@@ -10,8 +11,16 @@ import PatientCare from "@/components/services/PatientCare";
 import ContactSection from "@/components/contact/ContactSection";
 import CtaBanner from "@/components/about/CtaBanner";
 import LatestNews from "@/components/home/LatestNews";
+import { useStaggerAnimation } from '@/hooks/useStaggerAnimation';
 
 const HomePage = () => {
+  // Single call for the whole page: animates all data-sttr-wrapper
+  useStaggerAnimation({
+    stagger: 0.2,
+    duration: 0.8,
+    waitForPreloader: false,
+    start: 'top 65%',
+  });
   return (
     <>
     

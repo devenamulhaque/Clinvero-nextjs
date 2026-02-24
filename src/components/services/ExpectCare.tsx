@@ -41,24 +41,24 @@ const ExpectCare = () => {
     accordionData.find((item) => item.id === active) || accordionData[0];
 
   return (
-    <section className="section-spacing">
+    <section className="section-spacing" data-sttr-wrapper>
       <div className="container">
 
         {/* Header */}
-        <div className="text-center md:max-w-[850px] mx-auto">
-          <h2 className="font-bold leading-[1.2] text-3xl sm:text-4xl md:text-[40px] lg:text-5xl xl:text-[56px]">
+        <div className="text-center md:max-w-[850px] mx-auto" data-sttr-wrapper>
+          <h2 className="font-bold leading-[1.2] text-3xl sm:text-4xl md:text-[40px] lg:text-5xl xl:text-[56px]" data-sttr-card>
             What to Expect from Our Care
           </h2>
-          <p className="pt-4 text-base md:text-lg leading-[1.5] text-gray-600">
+          <p className="pt-4 text-base md:text-lg leading-[1.5] text-gray-600" data-sttr-card>
             Providing a seamless healthcare journey from your first visit to your full recovery.
           </p>
         </div>
 
         {/* Content */}
-        <div className="grid lg:grid-cols-2 gap-8 xl:gap-10 items-center pt-16 sm:pt-20">
+        <div className="grid lg:grid-cols-2 gap-8 xl:gap-10 items-center pt-16 sm:pt-20" data-sttr-wrapper>
 
           {/* Left Side */}
-          <div className="order-2 lg:order-1 flex flex-col gap-8">
+          <div className="order-2 lg:order-1 flex flex-col gap-8" data-sttr-card>
             {accordionData.map((item) => {
               const Icon = item.icon;
               const isActive = active === item.id;
@@ -72,10 +72,11 @@ const ExpectCare = () => {
                       ? 'bg-[#E6F0ED] border-l-4 border-primary'
                       : 'bg-transparent'
                   }`}
+                  data-sttr-card
                 >
-                  <div className="flex gap-3 items-center mb-3">
+                  <div className="flex gap-3 items-center mb-3" >
                     <Icon />
-                    <h5 className="font-semibold leading-[1.5]">
+                    <h5 className="font-semibold leading-[1.5]" >
                       {item.title}
                     </h5>
                   </div>
@@ -90,7 +91,7 @@ const ExpectCare = () => {
           </div>
 
           {/* Right Image */}
-          <div className="relative order-1 lg:order-2">
+          <div className="relative order-1 lg:order-2" data-sttr-card>
             <Image
               src={activeItem.image}
               alt={activeItem.title}
@@ -98,6 +99,7 @@ const ExpectCare = () => {
               height={750}
               className="md:rounded-[54px] object-cover mx-auto transition-all duration-500"
               priority
+              data-sttr-card
             />
           </div>
         </div>

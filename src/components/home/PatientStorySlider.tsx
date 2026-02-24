@@ -10,9 +10,9 @@ import PlayIcon from "@/components/icons/PlayIcon";
 
 const PatientStorySlider = () => {
   return (
-    <section className="border-t border-card-border section-spacing bg-gray-50">
+    <section className="border-t border-card-border section-spacing bg-gray-50" data-sttr-wrapper>
       <div className="container">
-        <div className="relative pb-12 md:pb-0">
+        <div className="relative pb-12 md:pb-0" data-sttr-card>
           <Swiper
             modules={[Navigation]}
             navigation={{

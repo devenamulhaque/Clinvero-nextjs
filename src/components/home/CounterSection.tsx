@@ -66,10 +66,10 @@ const AnimatedCounter = ({ value, suffix }: { value: number; suffix: string }) =
 
 const CounterSection = () => {
   return (
-    <section id="counter-section" className="py-10 md:py-15 lg:py-28">
+    <section id="counter-section" className="py-10 md:py-15 lg:py-28" data-sttr-wrapper>
       <div className="container">
         <div className="flex flex-col items-center sm:grid sm:grid-cols-4 gap-5">
-          <div>
+          <div data-sttr-card>
             <p className="text-base md:text-lg lg:text-xl md:max-w-68">
               ADVANCED
               <br className="hidden md:block" />
@@ -78,7 +78,7 @@ const CounterSection = () => {
           </div>
           <div className="col-span-3 justify-center flex sm:justify-between gap-5 flex-wrap lg:flex-row">
             {stats.map((stat, i) => (
-              <div key={i} className="md:max-w-68 flex gap-7.5 items-center">
+              <div key={i} className="md:max-w-68 flex gap-7.5 items-center" data-sttr-card>
                 <AnimatedCounter value={stat.value} suffix={stat.suffix} />
                 <p className="text-base leading-normal">{stat.label}</p>
               </div>

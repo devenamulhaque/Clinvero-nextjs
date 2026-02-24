@@ -1,3 +1,4 @@
+'use client'
 import IntegrityComplianceIcon from "@/components/icons/IntegrityComplianceIcon";
 import InnovationScalabilityIcon from "@/components/icons/InnovationScalabilityIcon";
 import ImpactExcellenceIcon from "@/components/icons/ImpactExcellenceIcon";

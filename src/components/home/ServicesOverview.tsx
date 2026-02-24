@@ -11,13 +11,13 @@ const ServiceArrow = () => (
 
 const ServicesOverview = () => {
   return (
-    <section className="section-spacing bg-gray-50">
+    <section className="section-spacing bg-gray-50" data-sttr-wrapper>
       <div className="container">
-        <p className="text-xl text-title">OUR SERVICES</p>
+        <p className="text-xl text-title" data-sttr-card>OUR SERVICES</p>
 
         <div>
           {homeServices.map((service, index) => (
-            <div key={service.id}>
+            <div key={service.id} data-sttr-card>
               <Link
                 href={service.href}
                 className={`group flex justify-between items-center relative ${

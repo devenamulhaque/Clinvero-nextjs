@@ -2,9 +2,9 @@
 
 import React, { useState, useEffect } from 'react'
 import emailjs from '@emailjs/browser'
-import Input from '@/components/contact/Input'
-import TextArea from '@/components/contact/TextArea'
-import Button from '@/components/shortCode/ui/Button'
+import Input from '@/components/contact/Input';
+import TextArea from '@/components/contact/TextArea';
+import Button from '@/components/shortCode/ui/Button';
 
 const DEPARTMENTS = [
   'Dermatologists',

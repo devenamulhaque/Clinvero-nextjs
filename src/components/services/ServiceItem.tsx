@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { useStaggerAnimation } from "@/hooks/useStaggerAnimation";
 
 export type ServiceItemData = {
   id: string;
@@ -105,6 +106,7 @@ function ServiceCard({
 }
 
 export default function ServiceItem() {
+  useStaggerAnimation();
   return (
     <section className="border-b border-container-border pt-7.5 md:pt-10 lg:pt-15 2xl:pt-28 pb-7.5 md:pb-10 lg:pb-15 2xl:pb-28">
       <div className="container">

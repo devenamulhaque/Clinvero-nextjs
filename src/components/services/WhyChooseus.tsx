@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 import PlusIcon from "@/components/icons/PlusIcon";
 import InnovationIcon from "@/components/icons/InnovationIcon";
 import HolisticIcon from "@/components/icons/HolisticIcon";
+import { useStaggerAnimation } from "@/hooks/useStaggerAnimation";
 
 type ReasonItem = {
   id: string;
@@ -48,6 +49,7 @@ function ReasonCard({ item }: { item: ReasonItem }) {
 }
 
 export default function WhyChooseus() {
+  useStaggerAnimation();
   return (
     <section className="pt-7.5 md:pt-10 lg:pt-15 2xl:pt-28 pb-7.5 md:pb-10 lg:pb-15 2xl:pb-28" data-sttr-wrapper >
       <div className="container">

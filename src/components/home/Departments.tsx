@@ -142,9 +142,9 @@ const departments: Department[] = [
 
 const Departments = () => {
   return (
-    <section className="border-t border-card-border section-spacing">
+    <section className="border-t border-card-border section-spacing" data-sttr-wrapper>
       <div className="container">
-        <div className="text-center font-bold leading-[1.2]">
+        <div className="text-center font-bold leading-[1.2]" data-sttr-card>
           <h2>Our Departments</h2>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6 pt-12">
@@ -152,6 +152,7 @@ const Departments = () => {
             <div
               key={dept.name}
               className="bg-text-primary h-38 w-full flex flex-col justify-center items-center gap-4.5 rounded-4xl"
+              data-sttr-card
             >
               {dept.icon}
               <p className="text-title text-xl font-semibold leading-[1.4]">

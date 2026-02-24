@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import PageBanner from "@/components/shortCode/PageBanner";
 import AboutDetails from "@/components/about/AboutDetails";
@@ -6,6 +8,7 @@ import AboutCounterSection from "@/components/about/AboutCounterSection";
 import CoreValuesSection from "@/components/about/CoreValuesSection";
 import TeamSection from "@/components/about/TeamSection";
 import CtaBanner from "@/components/about/CtaBanner";
+import { useStaggerAnimation } from "@/hooks/useStaggerAnimation";
 
 /**
  * About Page
@@ -20,6 +23,14 @@ import CtaBanner from "@/components/about/CtaBanner";
  */
 
 const AboutPage = () => {
+  // Single call for the whole page: animates all data-sttr-wrapper / data-sttr-card sections
+  useStaggerAnimation({
+    stagger: 0.1,
+    duration: 0.8,
+    waitForPreloader: false,
+    start: "top 70%",
+  });
+
   return (
     <>
       <PageBanner

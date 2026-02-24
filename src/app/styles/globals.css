@@ -53,6 +53,10 @@
       @apply list-none p-0 m-0;
     }
   }
+  html,
+  body {
+    overflow-x: hidden;
+  }
   body {
     @apply text-paragraph font-secondary;
   }

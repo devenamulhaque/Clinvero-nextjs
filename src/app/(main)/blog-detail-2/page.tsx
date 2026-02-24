@@ -1,8 +1,10 @@
+"use client";
 import Image from 'next/image';
 import { BLOG_DETAILS } from '@/data/blogDetails';
 import { FEATURED_BLOGS, LATEST_NEWS } from '@/data/blogData';
 import BlogCard from '@/components/blog/BlogCard';
 import BlogSidebar from '@/components/blog-detail-2/BlogSidebar';
+import { useStaggerAnimation } from '@/hooks/useStaggerAnimation';
 
 const ALL_BLOGS = [...FEATURED_BLOGS, ...LATEST_NEWS];
 
@@ -22,6 +24,13 @@ const author = {
 };
 
 export default function BlogDetail2Page() {
+  // Single call for the whole page: animates all data-sttr-wrapper / data-sttr-card (hero, content, related blogs)
+  useStaggerAnimation({
+    stagger: 0.2,
+    duration: 0.8,
+    waitForPreloader: false,
+    start: 'top 65%',
+  });
   return (
     <main>
       {/* Hero Section */}

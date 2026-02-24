@@ -1,10 +1,11 @@
+'use client'
 import CtaLogo from "@/components/icons/CtaLogo";
 import Button from "@/components/shortCode/ui/Button";
 
 export default function CtaBanner() {
   return (
-    <section className="relative py-15 md:py-23 bg-center bg-cover bg-no-repeat" style={{ backgroundImage: "url('/images/service/BG.png')" }} >
-      <div className="container" data-sttr-wrapper>
+    <section className="relative py-15 md:py-23 bg-center bg-cover bg-no-repeat" style={{ backgroundImage: "url('/images/service/BG.png')" }} data-sttr-wrapper>
+      <div className="container">
         <div className="text-center sm:max-w-195 mx-auto">
           <div className="flex justify-center" data-sttr-card>
             <CtaLogo />

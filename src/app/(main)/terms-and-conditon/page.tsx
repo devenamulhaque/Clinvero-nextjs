@@ -2,7 +2,17 @@
 import BodyClass from '@/components/Layouts/BodyClass';
 import PageBanner from '@/components/shortCode/PageBanner';
 import React from 'react'
+import { useStaggerAnimation } from '@/hooks/useStaggerAnimation';
+
 const ContactPage = () => {
+
+// Custom options
+useStaggerAnimation({
+	stagger: 0.1,
+	duration: 0.8,
+	waitForPreloader: false,
+	start: 'top 70%',
+	});
 
   return (
     <>

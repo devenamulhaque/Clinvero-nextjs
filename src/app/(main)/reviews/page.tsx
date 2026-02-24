@@ -1,8 +1,18 @@
 "use client";
-import React from 'react'
+
+import React from 'react';
 import PageBanner from '@/components/shortCode/PageBanner';
 import ReviewsSection from '@/components/reviews/ReviewsSection';
+import { useStaggerAnimation } from '@/hooks/useStaggerAnimation';
+
 const ReviewsPage = () => {
+  // Single call for the whole page: animates all data-sttr-wrapper / data-sttr-card (banner + reviews section)
+  useStaggerAnimation({
+    stagger: 0.2,
+    duration: 0.8,
+    waitForPreloader: false,
+    start: 'top 66%',
+  });
 
   return (
     <>
